@@ -1,37 +1,38 @@
+// inorder ; 
 class Solution {
 public:
-    void inorder(TreeNode *root ,int &count , int k, int &ans){
-        if(root==NULL) return ; 
+    void inorder(TreeNode* root, int &ans , int &count, int k){
+        if(!root) return;
 
-        inorder(root->left , count, k , ans); 
-        count++;
-        if(count==k) {
-            ans = root->val; 
-            return;
+        inorder(root->left ,ans, count, k) ; 
+        count++; 
+        if(count == k){
+            ans = root->val ;
+            return ;
         }
-        inorder(root->right , count, k ,ans); 
+        inorder(root->right ,ans, count, k) ; 
     }
     int kthSmallest(TreeNode* root, int k) {
-        int count = 0 ; 
         int ans ; 
-        inorder(root, count, k, ans) ; 
-        return ans; 
+        int count =  0 ; 
+        inorder( root, ans, count, k);
+        return ans ; 
     }
 };
+
+// // inorder ; 
 // class Solution {
 // public:
-//     void inorder(TreeNode *root ,vector<int>& v){
-//         if(root==NULL) return; 
+//     void inorder(TreeNode* root, vector<int> &v){
+//         if(!root) return;
 
-//         inorder(root->left ,v); 
-//         v.push_back(root->val) ; 
-//         inorder(root->right , v); 
- 
+//         inorder(root->left ,v) ; 
+//         v.push_back(root->val) ;
+//         inorder(root->right ,v) ; 
 //     }
 //     int kthSmallest(TreeNode* root, int k) {
-//         vector<int> v; 
-//         inorder(root, v) ; 
-
+//         vector<int> v ; 
+//         inorder( root, v);
 //         return v[k-1] ; 
 //     }
 // };
