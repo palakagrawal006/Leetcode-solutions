@@ -1,16 +1,15 @@
+
 class Solution {
 public:
-    void inorder(TreeNode *root, int lo, int hi, int &sum){
-        if(root==NULL) return ; 
+    void inorder(TreeNode* root, int low, int high, int &sum){
+        if(!root) return ; 
 
-        inorder(root->left , lo, hi, sum); 
-        if(root->val >= lo && root->val <=hi){
-            sum+=root->val; 
-        }
-        inorder(root->right, lo, hi, sum); 
+        inorder(root->left , low, high, sum);
+        if(root->val >= low && root->val <= high) sum+= root->val;  
+        inorder(root->right ,low, high, sum);
     }
     int rangeSumBST(TreeNode* root, int low, int high) {
-        int sum =0 ; 
+        int sum = 0 ; 
         inorder(root, low, high, sum) ; 
         return sum ; 
     }
