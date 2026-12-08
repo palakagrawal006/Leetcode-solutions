@@ -1,49 +1,26 @@
 class Solution {
 public:
-    int reverse(int ele) {
-        int x = 0;
-        while (ele > 0) {
-            x = x * 10;
-            x += ele % 10;
-            ele = ele / 10;
+    int reverseDig(int x){
+        int n = 0; 
+        while(x>0){
+            n *= 10 ; 
+            n+= x%10 ; 
+            x = x/10 ;
         }
-        return x;
+        return n ;
     }
     int countDistinctIntegers(vector<int>& nums) {
-        int n = nums.size();
-        unordered_set<int> s;
-
-        for (int ele : nums){
-            s.insert(ele) ;
-            int x = reverse(ele);
-            s.insert(x) ;
+        // reverse digit 
+        int n = nums.size() ; 
+        for(int i = 0 ; i<n ; i++){
+            int rev = reverseDig(nums[i]) ; 
+            nums.push_back(rev) ;
         }
-        return s.size();
+
+        unordered_set<int> s;
+        for(int e : nums){
+            s.insert(e) ; 
+        }
+        return s.size() ;
     }
 };
-// class Solution {
-// public:
-//     int reverse(int ele) {
-//         int x = 0;
-//         while (ele > 0) {
-//             x = x * 10;
-//             x += ele % 10;
-//             ele = ele / 10;
-//         }
-//         return x;
-//     }
-//     int countDistinctIntegers(vector<int>& nums) {
-//         int n = nums.size();
-
-//         for (int i = 0; i < n; i++) {
-//             int x = reverse(nums[i]);
-//             nums.push_back(x);
-//         }
-
-//         for (int x : nums)
-//             cout << x << " ";
-
-//         unordered_set<int> s(nums.begin(), nums.end());
-//         return s.size();
-//     }
-// };
