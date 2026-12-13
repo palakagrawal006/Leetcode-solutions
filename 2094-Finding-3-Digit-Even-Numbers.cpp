@@ -1,31 +1,32 @@
 class Solution {
 public:
     vector<int> findEvenNumbers(vector<int>& digits) {
-        int n = digits.size() ; 
-        vector<int> ans; 
-        unordered_map<int, int> mp ;
-        for(int ele : digits){
-            mp[ele]++;
+        unordered_map<int, int> mp; 
+        for(int d : digits){
+            mp[d]++;
         }
 
-        for(int i= 100; i<=998 ; i+=2){
-            int x = i ; 
-            int a = x%10 ;  // ones place
-            x = x/10 ;
-            int b = x%10 ;  // tens place
-            x = x/10 ;
-            int c = x%10 ; //hundreds place
+        vector<int>ans; 
 
-            if(mp[a]>0){ // exists
-                mp[a]--;
+        for(int i = 100; i<=998; i+=2){
+            int x = i ; 
+            int a = x%10; // ones
+            x =x/10 ;
+            int b =  x%10 ; //tens 
+            x = x/10; 
+            int c = x%10 ;
+
+            if(mp[a]>0 && a%2==0){
+                mp[a]--; 
                 if(mp[b]>0){
-                    mp[b]--;
+                    mp[b]--; 
                     if(mp[c]>0) ans.push_back(i) ; 
                     mp[b]++;
                 }
                 mp[a]++;
             }
         }
-        return ans ; 
+
+        return ans ;
     }
 };
