@@ -1,27 +1,35 @@
 class Solution {
 public:
     bool canArrange(vector<int>& arr, int k) {
-        unordered_map<int, int> mp;
-        for (int x : arr) {
-            x = ((x % k)+k)%k;
+        int n = arr.size() ; 
+
+        unordered_map<int, int> mp ;
+        // store remainder and its count 
+        for(int a : arr){
+            int x = ((a%k)+k)%k; 
             mp[x]++;
         }
 
-        if (mp.find(0) != mp.end()) {
-            if (mp[0] % 2 != 0)
-                return false;
-            mp.erase(0); 
+        // remove even 0s and return false for odd 0s
+        if(mp.find(0)!= mp.end()){
+            if(mp[0]%2 != 0){ //odd
+                return false; 
+            }
+            mp.erase(0) ; //if even
         }
 
-        for (auto x : mp) {
-            int ele = x.first;
-            int rem = k - ele;
+        // find pair
+        for(auto e : mp){
+            int x = e.first ; 
+            int rem = k-x ; 
 
-            if (mp.find(rem) == mp.end())
-                return false;
-            if (mp[ele] != mp[rem])
-                return false; // not same freq
+            // if rem not in map 
+            if(mp.find(rem) == mp.end()) return false; 
+
+            // if count of rem and count of x is not equal 
+            if(mp[x] != mp[rem]) return false;
         }
-        return true;
+        return true; 
+
     }
 };
